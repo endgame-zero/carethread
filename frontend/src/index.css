@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-app-wash font-sans text-ink-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500/45 ring-offset-2 ring-offset-[#f4f7f5];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-ink-200/90 bg-white/90 px-3.5 py-2.5 text-sm text-ink-900
+      shadow-sm transition placeholder:text-ink-400
+      hover:border-ink-300
+      focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20
+      disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink-700;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+      transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+      disabled:cursor-not-allowed disabled:opacity-55 active:translate-y-px;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-600 text-white shadow-sm
+      hover:bg-accent-700 focus-visible:ring-accent-500;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-200 bg-white/90 text-ink-700 shadow-sm
+      hover:border-primary-300 hover:bg-primary-50/70 focus-visible:ring-primary-400;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100/80 hover:text-ink-900
+      focus-visible:ring-ink-300;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white shadow-sm
+      hover:bg-red-700 focus-visible:ring-red-500;
+  }
+
+  .card {
+    @apply rounded-xl border border-ink-200/60 bg-white/75 shadow-card backdrop-blur-[2px];
+  }
+
+  .panel {
+    @apply card overflow-hidden;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-ink-100/80 px-5 py-4 sm:px-6;
+  }
+
+  .table-head {
+    @apply border-b border-ink-100 bg-primary-50/40 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-ink-400;
+  }
+
+  .table-row {
+    @apply border-b border-ink-50/80 transition last:border-0 hover:bg-primary-50/50;
+  }
+
+  .icon-btn {
+    @apply cursor-pointer rounded-lg p-2 text-ink-400 transition
+      hover:bg-primary-50 hover:text-primary-700
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/30;
+  }
+
+  .icon-btn-danger {
+    @apply icon-btn hover:bg-red-50 hover:text-red-600;
+  }
+
+  .callout {
+    @apply rounded-lg border border-primary-200/80 bg-primary-50 px-4 py-3 text-sm text-primary-900;
+  }
+
+  .page-enter {
+    animation: pageFade 0.4s ease-out both;
+  }
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
